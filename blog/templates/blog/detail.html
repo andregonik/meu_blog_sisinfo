@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <article>
+        <h2>{{ post.title }}</h2>
+        <small>Publicado em: {{ post.date|date:"d/m/Y H:i" }}</small>
+        <hr>
+        
+        <div>
+            {{ post.content|safe }}
+        </div>
+        
+        <hr>
+        <p>
+            <a href="{% url 'blog:update' post.pk %}">[Editar]</a>
+            <a href="{% url 'blog:delete' post.pk %}">[Apagar]</a>
+        </p>
+        <p><a href="{% url 'blog:index' %}">Voltar</a></p>
+    </article>
+{% endblock %}

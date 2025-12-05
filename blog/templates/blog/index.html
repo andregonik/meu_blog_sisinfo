@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2>Últimas Postagens</h2>
+
+    {% if posts %}
+        <ul>
+            {% for post in posts %}
+                <li>
+                    <span>{{ post.date|date:"d/m/Y" }}</span> - 
+                    <strong>{{ post.title }}</strong>
+                    <br>
+                    {{ post.content|safe }}
+                </li>
+                <br>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Nenhum post encontrado.</p>
+    {% endif %}
+{% endblock %}

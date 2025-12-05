@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2>Tem certeza?</h2>
+    <p>Você vai apagar o post: <strong>{{ post.title }}</strong></p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Sim, tenho certeza</button>
+    </form>
+
+    <br>
+    <a href="{% url 'blog:detail' post.pk %}">Cancelar</a>
+{% endblock %}

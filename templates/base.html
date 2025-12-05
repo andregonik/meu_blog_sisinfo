@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Meu Blog Dinâmico</title>
+</head>
+<body>
+    <header>
+        <h1><a href="/">Blog da Pmr3304</a></h1>
+        <nav>
+            <a href="{% url 'blog:index' %}">Início</a> | 
+            <a href="{% url 'blog:create' %}">Novo Post</a>
+        </nav>
+        <hr>
+    </header>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <hr>
+        <p>Rodapé do Blog</p>
+    </footer>
+</body>
+</html>
