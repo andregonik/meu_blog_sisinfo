@@ -4,15 +4,9 @@
     <h2>Criar Novo Post</h2>
 
     <form method="post">
-        {% csrf_token %} <p>
-            <label>Título:</label><br>
-            <input type="text" name="title" required>
-        </p>
-
-        <p>
-            <label>Conteúdo (HTML):</label><br>
-            <textarea name="content" rows="5" cols="40" required></textarea>
-        </p>
+        {% csrf_token %}
+        
+        {{ form.as_p }}
 
         <button type="submit">Salvar Post</button>
     </form>

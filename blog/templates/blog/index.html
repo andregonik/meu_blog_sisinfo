@@ -8,11 +8,21 @@
             {% for post in posts %}
                 <li>
                     <span>{{ post.date|date:"d/m/Y" }}</span> - 
-                    <strong>{{ post.title }}</strong>
+                    
+                    <a href="{% url 'blog:detail' post.pk %}">
+                        <strong>{{ post.title }}</strong>
+                    </a>
+                    
                     <br>
-                    {{ post.content|safe }}
+                    {{ post.content|truncatewords:30|safe }}
+                    <br>
+                    
+                    <small>
+                        <a href="{% url 'blog:update' post.pk %}">[Editar]</a> | 
+                        <a href="{% url 'blog:delete' post.pk %}">[Apagar]</a>
+                    </small>
                 </li>
-                <br>
+                <hr>
             {% endfor %}
         </ul>
     {% else %}
