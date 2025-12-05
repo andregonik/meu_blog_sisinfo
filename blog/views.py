@@ -1,7 +1,8 @@
+from django.shortcuts import render, redirect, get_object_or_404 # <--- Esses estavam faltando
 from django.views import generic
 from django.urls import reverse_lazy
-from .models import Post
-from .forms import PostForm
+from .models import Post, Comment
+from .forms import PostForm, CommentForm
 
 # VERSÃO 3: Class-Based Views (CBV)
 
@@ -42,3 +43,18 @@ class PostDeleteView(generic.DeleteView):
     template_name = 'blog/delete.html'
     success_url = reverse_lazy('blog:index')
     context_object_name = 'post'
+
+def add_comment(request, pk):
+    post = get_object_or_404(Post, pk=pk) # Pega o post pelo ID
+    
+    if request.method == 'POST':
+        form = CommentForm(request.POST)
+        if form.is_valid():
+            comment = form.save(commit=False)
+            comment.post = post # Associa o comentário ao post atual
+            comment.save()
+            return redirect('blog:detail', pk=post.pk) # Volta para o post
+    else:
+        form = CommentForm()
+    
+    return render(request, 'blog/add_comment.html', {'form': form, 'post': post})
