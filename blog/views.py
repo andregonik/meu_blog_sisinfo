@@ -1,53 +1,44 @@
-from django.shortcuts import render, redirect, get_object_or_404
+from django.views import generic
+from django.urls import reverse_lazy
 from .models import Post
-from .forms import PostForm # <--- Adicione isso
+from .forms import PostForm
 
-# LISTAGEM (Página Inicial)
-def index(request):
-    posts = Post.objects.all().order_by('-date')
-    context = {'posts': posts}
-    return render(request, 'blog/index.html', context)
+# VERSÃO 3: Class-Based Views (CBV)
 
-# DETALHES (Ler o post completo)
-def detail(request, pk):
-    post = get_object_or_404(Post, pk=pk)
-    context = {'post': post}
-    return render(request, 'blog/detail.html', context)
+# Listar posts (ListView)
+class PostListView(generic.ListView):
+    model = Post
+    queryset = Post.objects.order_by('-date')
+    template_name = 'blog/index.html'
+    context_object_name = 'posts' # Mantém compatibilidade com nosso HTML antigo
 
-# CRIAÇÃO (Novo Post)
-def create(request):
-    if request.method == 'POST':
-        form = PostForm(request.POST) # Preenche o form com os dados enviados
-        if form.is_valid():
-            post = form.save()
-            return redirect('blog:detail', pk=post.pk)
-    else:
-        form = PostForm() # Cria um form vazio
+# Detalhes (DetailView)
+class PostDetailView(generic.DetailView):
+    model = Post
+    template_name = 'blog/detail.html'
+    context_object_name = 'post'
+
+# Criar (CreateView)
+class PostCreateView(generic.CreateView):
+    model = Post
+    form_class = PostForm
+    template_name = 'blog/create.html'
+    success_url = reverse_lazy('blog:index') # Para onde ir depois de salvar
+
+# Editar (UpdateView)
+class PostUpdateView(generic.UpdateView):
+    model = Post
+    form_class = PostForm
+    template_name = 'blog/update.html'
     
-    return render(request, 'blog/create.html', {'form': form})
+    # Redireciona para o detalhe do post editado
+    def get_success_url(self):
+        from django.urls import reverse
+        return reverse('blog:detail', args=[self.object.pk])
 
-# EDIÇÃO (Atualizar Post)
-def update(request, pk):
-    post = get_object_or_404(Post, pk=pk)
-    
-    if request.method == 'POST':
-        # instance=post diz para atualizar esse post específico, não criar um novo
-        form = PostForm(request.POST, instance=post) 
-        if form.is_valid():
-            post = form.save()
-            return redirect('blog:detail', pk=post.pk)
-    else:
-        # Preenche o formulário com os dados atuais do post
-        form = PostForm(instance=post)
-    
-    return render(request, 'blog/update.html', {'form': form})
-
-# REMOÇÃO (Apagar Post)
-def delete(request, pk):
-    post = get_object_or_404(Post, pk=pk)
-    
-    if request.method == 'POST':
-        post.delete()
-        return redirect('blog:index')
-        
-    return render(request, 'blog/delete.html', {'post': post})
+# Apagar (DeleteView)
+class PostDeleteView(generic.DeleteView):
+    model = Post
+    template_name = 'blog/delete.html'
+    success_url = reverse_lazy('blog:index')
+    context_object_name = 'post'
