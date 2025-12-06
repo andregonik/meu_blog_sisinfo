@@ -4,8 +4,17 @@
     <article>
         <h2>{{ post.title }}</h2>
         <small>Publicado em: {{ post.date|date:"d/m/Y H:i" }}</small>
+        <br>
+
+        <small>Categorias: 
+            {% for cat in post.categories.all %}
+                <a href="{% url 'blog:category_detail' cat.pk %}">{{ cat.name }}</a>
+                {% if not forloop.last %}, {% endif %}
+            {% empty %}
+                Sem categoria
+            {% endfor %}
+        </small>
         <hr>
-        
         <div>
             {{ post.content|safe }}
         </div>
